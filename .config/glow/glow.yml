@@ -1,10 +1,10 @@
-# style name or JSON path (default "auto")
+# Style name or JSON path (default "auto")
 style: auto
-# mouse support (TUI-mode only)
-mouse: false
-# use pager to display markdown
-pager: false
-# word-wrap at width
+# Mouse support (TUI-mode only)
+mouse: true
+# Display with tui
+tui: true
+# Word-wrap at width
 width: 80
 # Display images even when remote
 loadRemoteImages: true

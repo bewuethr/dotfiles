@@ -64,9 +64,6 @@ alias jekyll='bin/jekyll'
 # Always show directories first, and ignore vendor directories
 alias tree='tree --dirsfirst -I vendor -I node_modules'
 
-# Always use pager for glow
-alias glow='glow --pager'
-
 # Local alias definitions
 if [[ -f $HOME/.aliases_local.sh ]]; then
 	# shellcheck source=/dev/null
