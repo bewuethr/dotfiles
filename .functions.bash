@@ -212,7 +212,7 @@ upgradehexyl() (
 # Install latest version of hledger
 upgradehledger() (
 	cd /tmp || exit 1
-	gh --repo simonmichael/hledger release download --clobber \
+	gh --repo hledgerorg/hledger release download --clobber \
 		--pattern 'hledger-linux-x64.tar.gz' \
 		--output 'hledger.tar.gz'
 	tar xvf hledger.tar.gz
@@ -388,7 +388,7 @@ hla() {
 		"$cmd"
 	)
 	case $cmd in
-		add | import | rewrite)
+		add | check | import | rewrite)
 			hledger "${params[@]}" "$@"
 			;;
 		*)
@@ -409,6 +409,25 @@ hla-web() {
 		--file="$HOME/dev/ledger/2026.journal" \
 		--file="$HOME/dev/ledger/2025.journal" \
 		"$@" not:tag:clopen
+}
+
+# Call hledger1 for all journal files
+hla1() {
+	local cmd=$1
+	shift
+	local params=(
+		--file="$HOME/dev/ledger/2026.journal"
+		--file="$HOME/dev/ledger/2025.journal"
+		"$cmd"
+	)
+	case $cmd in
+		add | check | import | rewrite)
+			hledger1 "${params[@]}" "$@"
+			;;
+		*)
+			hledger1 "${params[@]}" "$@" not:tag:clopen
+			;;
+	esac
 }
 
 # Add "Architectures: amd64" to Chrome apt source after updates strip it
