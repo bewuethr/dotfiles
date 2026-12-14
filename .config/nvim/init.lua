@@ -176,6 +176,16 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
 })
 
+-- Don't save undo history for files that might contain secrets
+vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufWritePre' }, {
+  desc = 'Disable undo file for sensitive files',
+  group = vim.api.nvim_create_augroup('no-undofile-sensitive', { clear = true }),
+  pattern = { '/tmp/*', '*.env', 'credentials', '*.pem' },
+  callback = function()
+    vim.opt_local.undofile = false
+  end,
+})
+
 -- [[ Install `lazy.nvim` plugin manager ]]
 --    See `:help lazy.nvim.txt` or https://github.com/folke/lazy.nvim for more info
 local lazypath = vim.fn.stdpath 'data' .. '/lazy/lazy.nvim'
