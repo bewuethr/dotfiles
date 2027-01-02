@@ -378,56 +378,42 @@ upgradexsv() (
 	xsv --version
 )
 
+# Collect --file options for all year journals in the array named by $1
+_hla_files() {
+	local -n _files=$1
+	local dir=${LEDGER_FILE%/*} f
+	_files=()
+	for f in "$dir"/2[0-9][0-9][0-9].journal; do
+		_files=(--file="$f" "${_files[@]}")
+	done
+}
+
 # Call hledger for all journal files
 hla() {
 	local cmd=$1
 	shift
-	local params=(
-		--file="$HOME/dev/ledger/2026.journal"
-		--file="$HOME/dev/ledger/2025.journal"
-		"$cmd"
-	)
+	local -a files
+	_hla_files files
 	case $cmd in
 		add | check | import | rewrite)
-			hledger "${params[@]}" "$@"
+			hledger "$cmd" "${files[@]}" "$@"
 			;;
 		*)
-			hledger "${params[@]}" "$@" not:tag:clopen
+			hledger "$cmd" "${files[@]}" "$@" not:tag:clopen
 			;;
 	esac
 }
 
 hla-ui() {
-	hledger-ui \
-		--file="$HOME/dev/ledger/2026.journal" \
-		--file="$HOME/dev/ledger/2025.journal" \
-		"$@" not:tag:clopen
+	local -a files
+	_hla_files files
+	hledger-ui "${files[@]}" "$@" not:tag:clopen
 }
 
 hla-web() {
-	hledger-web \
-		--file="$HOME/dev/ledger/2026.journal" \
-		--file="$HOME/dev/ledger/2025.journal" \
-		"$@" not:tag:clopen
-}
-
-# Call hledger1 for all journal files
-hla1() {
-	local cmd=$1
-	shift
-	local params=(
-		--file="$HOME/dev/ledger/2026.journal"
-		--file="$HOME/dev/ledger/2025.journal"
-		"$cmd"
-	)
-	case $cmd in
-		add | check | import | rewrite)
-			hledger1 "${params[@]}" "$@"
-			;;
-		*)
-			hledger1 "${params[@]}" "$@" not:tag:clopen
-			;;
-	esac
+	local -a files
+	_hla_files files
+	hledger-web "${files[@]}" "$@" not:tag:clopen
 }
 
 # Add "Architectures: amd64" to Chrome apt source after updates strip it

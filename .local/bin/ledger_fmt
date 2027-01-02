@@ -4,6 +4,9 @@ trap 'rm -f "$tmpfile"' EXIT
 
 fname=$1
 
+# Only format files with a header marker
+grep -q '^# End of header' "$fname" || exit 0
+
 tmpfile=$(mktemp)
 header=$(sed -n '1,/^# End of header/p' "$fname")
 
