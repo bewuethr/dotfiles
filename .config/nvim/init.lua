@@ -86,8 +86,17 @@ vim.o.autowrite = true
 -- [[ Basic Keymaps ]]
 --  See `:help vim.keymap.set()`
 
--- Clear highlights on search when pressing <Esc> in normal mode
-vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
+-- <C-l> is used for window navigation, so add its default behavior to <Esc>
+--  See `:help CTRL-L-default`
+vim.keymap.set(
+  'n',
+  '<Esc>',
+  '<Cmd>nohlsearch'
+    .. '<Bar>diffupdate'
+    .. '<Bar>call nvim_buf_clear_namespace(0, nvim_create_namespace("nvim.multicursor"), 0, -1)'
+    .. '<Bar>normal! <C-L><CR><Esc>',
+  { desc = 'Clear search highlights and multicursors, update diffs, redraw' }
+)
 
 -- Diagnostic keymaps
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
